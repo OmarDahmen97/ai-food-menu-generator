@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(cat:*)",
+      "Bash(findstr:*)",
+      "Bash(npm run build:*)",
+      "Bash(del \"C:\\\\Users\\\\Mohamad Osman\\\\Desktop\\\\AI Food Menu\\\\backend\\\\food_menu.db\")",
+      "Bash(.venv/Scripts/pip install:*)",
+      "Bash(docker exec:*)",
+      "Bash(.venv/Scripts/python:*)"
+    ]
+  }
+}
