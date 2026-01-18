@@ -3,9 +3,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
 from app.models import User
-from app.schemas.user import UserUpdate, PasswordChange
-from app.core.security import hash_password, verify_password
-from app.core.exceptions import NotFoundException, BadRequestException, ConflictException
+from app.schemas.user import UserUpdate
+from app.core.exceptions import NotFoundException, ConflictException
 
 
 class UserService:
@@ -44,16 +43,3 @@ class UserService:
         await self.db.flush()
         await self.db.refresh(user)
         return user
-
-    async def change_password(self, user_id: str, data: PasswordChange) -> bool:
-        """Change user password"""
-        user = await self.get_user(user_id)
-        if not user:
-            raise NotFoundException("User not found")
-
-        if not verify_password(data.current_password, user.hashed_password):
-            raise BadRequestException("Current password is incorrect")
-
-        user.hashed_password = hash_password(data.new_password)
-        await self.db.flush()
-        return True

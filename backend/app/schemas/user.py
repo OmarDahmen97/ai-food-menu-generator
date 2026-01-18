@@ -22,9 +22,3 @@ class UserResponse(UserBase):
 class UserUpdate(BaseModel):
     """Schema for updating user profile"""
     email: Optional[EmailStr] = None
-
-
-class PasswordChange(BaseModel):
-    """Schema for password change request"""
-    current_password: str
-    new_password: str

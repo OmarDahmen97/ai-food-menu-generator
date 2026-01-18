@@ -4,6 +4,7 @@ Thumbs.db
 
 ### Backend Ignore List
 .vscode
+.venv
 backend/.venv
 backend/.env
 backend/.env.example

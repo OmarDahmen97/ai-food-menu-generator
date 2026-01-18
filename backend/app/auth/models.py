@@ -1,7 +1,6 @@
 """
 Pydantic models for authentication.
 """
-
 from typing import List, Optional, Union
 from pydantic import BaseModel, Field
 
@@ -12,12 +11,11 @@ class TokenPayload(BaseModel):
 
     Represents the claims contained in a validated JWT token from TourismX auth server.
     """
-
     sub: str  # User ID (subject)
-    iss: Optional[str] = None  # Issuer
+    iss: str  # Issuer
     exp: int  # Expiration timestamp
     iat: int  # Issued at timestamp
-    aud: Optional[Union[str, List[str]]] = None  # Audience (can be string or list)
+    aud: Union[str, List[str]]  # Audience (can be string or list)
 
     # User info claims
     preferred_username: Optional[str] = None
@@ -48,7 +46,6 @@ class AuthUser(BaseModel):
 
     This represents the authenticated user's information that will be stored in the database.
     """
-
     user_id: str = Field(..., description="Unique user identifier from token sub claim")
     username: Optional[str] = Field(None, description="Username from token")
     email: Optional[str] = Field(None, description="Email address")

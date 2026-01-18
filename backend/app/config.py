@@ -31,13 +31,15 @@ class Settings(BaseSettings):
     db_password: str
 
     # ------------------------------------------------------------------
-    # Security
+    # External Auth Server (JWKS-based authentication)
     # ------------------------------------------------------------------
-    secret_key: str = "your-super-secret-key-change-in-production"
-    algorithm: str = "HS256"
-    access_token_expire_minutes: int = 15
-    refresh_token_expire_days: int = 7
-    max_sessions_per_user: int = 5
+    AUTH_ENABLED: bool = True  # Set to False to disable auth for testing
+    AUTH_SERVER_URL: Optional[str] = None  # Base URL of the auth server
+    OPENID_CONFIG_URL: Optional[str] = None  # OpenID configuration endpoint
+    JWKS_URL: Optional[str] = None  # JWKS endpoint URL (if not using discovery)
+    TOKEN_ALGORITHM: str = "RS256"  # Algorithm for external tokens
+    TOKEN_ISSUER: Optional[str] = None  # Token issuer claim validation
+    JWKS_CACHE_TTL_SECONDS: int = 3600  # JWKS cache TTL (1 hour)
 
     # ------------------------------------------------------------------
     # Gemini AI
