@@ -5,19 +5,6 @@ from alembic import context
 
 # Import Base and sync URL helper
 from app.database import Base, get_sync_database_url
-
-# CRITICAL: Import ALL models so they register with Base.metadata
-# This must happen BEFORE accessing Base.metadata
-from app.models import (
-    User,
-    Session,
-    Menu,
-    MenuSection,
-    MenuItem,
-    BrandingConfig,
-    Image,
-)
-
 # Alembic Config object
 config = context.config
 
